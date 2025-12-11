@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 160 84% 45%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 14% 16%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 220 14% 16%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 160 84% 45%;
+    --accent-foreground: 220 20% 6%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 14% 20%;
+    --input: 220 14% 20%;
+    --ring: 160 84% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --terminal-green: 160 84% 45%;
+    --terminal-cyan: 185 80% 50%;
+    --code-purple: 270 70% 65%;
+    --code-orange: 30 90% 60%;
+    --glow-green: 0 0 40px hsl(160 84% 45% / 0.3);
+    --gradient-hero: linear-gradient(135deg, hsl(160 84% 45% / 0.15) 0%, hsl(185 80% 50% / 0.1) 50%, transparent 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220 18% 12%) 0%, hsl(220 18% 8%) 100%);
+  }
+
+  .dark {
+    --background: 220 20% 6%;
+    --foreground: 210 40% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-5xl mx-auto px-6 py-20;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-terminal-cyan to-primary bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .glow-effect {
+    box-shadow: var(--glow-green);
+  }
+
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .terminal-cursor {
+    @apply inline-block w-2.5 h-5 bg-primary ml-1 animate-blink;
+  }
+
+  .skill-tag {
+    @apply px-3 py-1.5 text-sm font-mono rounded-md bg-secondary text-muted-foreground border border-border
+           transition-all duration-300 hover:border-primary hover:text-primary hover:bg-primary/5;
+  }
+
+  .nav-link {
+    @apply text-muted-foreground hover:text-primary transition-colors duration-300 font-mono text-sm;
+  }
+
+  .timeline-dot {
+    @apply w-3 h-3 rounded-full bg-primary glow-effect;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold mb-2 flex items-center gap-3;
+  }
+
+  .section-number {
+    @apply font-mono text-primary text-lg;
+  }
+}
+
+@layer utilities {
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+
+  .animate-gradient {
+    animation: gradient 3s ease infinite;
+  }
+
+  .animation-delay-100 { animation-delay: 0.1s; }
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-400 { animation-delay: 0.4s; }
+  .animation-delay-500 { animation-delay: 0.5s; }
+}
